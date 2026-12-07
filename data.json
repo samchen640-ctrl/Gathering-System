@@ -905,5 +905,47 @@
         }
       ]
     }
+  ],
+  "employees": [
+    {
+      "id": "emp-1",
+      "name": "陳冠宇 (Jerry)",
+      "department": "業務部"
+    },
+    {
+      "id": "emp-2",
+      "name": "Emily Watson",
+      "department": "行銷部"
+    },
+    {
+      "id": "emp-3",
+      "name": "張家豪 (Leo)",
+      "department": "工程部"
+    },
+    {
+      "id": "emp-4",
+      "name": "Sarah Chen",
+      "department": "財務部"
+    },
+    {
+      "id": "emp-5",
+      "name": "黃詩涵 (Amanda)",
+      "department": "人資部"
+    },
+    {
+      "id": "emp-6",
+      "name": "David Ko",
+      "department": "工程部"
+    },
+    {
+      "id": "emp-7",
+      "name": "劉子軒 (Sam)",
+      "department": "專案部"
+    },
+    {
+      "id": "emp-8",
+      "name": "Grace Wu",
+      "department": "行政部"
+    }
   ]
 }
