@@ -201,6 +201,15 @@
           </div>
         </template>
 
+        <!-- 雲端載入失敗提示 -->
+        <template x-if="githubConnected && githubSyncState === 'error'">
+          <div class="bg-rose-50 border border-rose-200 rounded-xl px-4 py-3">
+            <p class="text-xs font-bold text-rose-700">雲端資料載入失敗，目前使用本機資料</p>
+            <p class="text-[11px] text-rose-600 mt-1 leading-relaxed break-words" x-text="githubLoadError || '未知錯誤'"></p>
+            <p class="text-[10px] text-rose-500 mt-1.5">系統會自動重試；也可按下方「重新載入雲端資料」立即重試。</p>
+          </div>
+        </template>
+
         <!-- 連線測試結果 -->
         <template x-if="githubTestResult">
           <div
@@ -220,11 +229,11 @@
           </div>
         </template>
 
-        <div class="flex flex-col sm:flex-row sm:justify-end gap-2.5 pt-1">
+        <div class="grid grid-cols-1 gap-2.5 pt-1">
           <button
             @click="testGitHubConnection()"
             :disabled="_githubConnecting"
-            class="w-full sm:w-auto bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
+            class="w-full bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
           >
             <svg class="w-3.5 h-3.5" :class="_githubConnecting ? 'animate-spin' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18" />
@@ -233,8 +242,18 @@
           </button>
 
           <template x-if="githubConnected">
+            <button @click="reloadFromGitHub()" :disabled="githubSyncState === 'loading'"
+              class="w-full bg-emerald-50 hover:bg-emerald-100 disabled:opacity-60 text-emerald-700 border border-emerald-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5" :class="githubSyncState === 'loading' ? 'animate-spin' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18" />
+              </svg>
+              <span x-text="githubSyncState === 'loading' ? '載入中…' : '重新載入雲端資料'"></span>
+            </button>
+          </template>
+
+          <template x-if="githubConnected">
             <button @click="disconnectGitHub()"
-              class="w-full sm:w-auto bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
               中斷連線
             </button>
           </template>
@@ -242,13 +261,13 @@
           <template x-if="!githubConnected">
             <button @click="connectGitHub()"
               :disabled="_githubConnecting"
-              class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+              class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
               <span x-text="_githubConnecting ? '連線中…' : '連線並同步'"></span>
             </button>
           </template>
 
           <button @click="showGitHubSettings = false; showGithubToken = false"
-            class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
             關閉
           </button>
         </div>
@@ -279,14 +298,26 @@
           <button
             @click="showGitHubSettings = true; githubTestResult = null"
             class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border shrink-0"
-            :class="githubConnected ? 'bg-emerald-50 border-emerald-300 text-emerald-600 hover:bg-emerald-100' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-700 hover:border-slate-300'"
-            title="GitHub 雲端同步設定"
+            :class="!githubConnected
+              ? 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-700 hover:border-slate-300'
+              : (githubSyncState === 'error'
+                ? 'bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-100'
+                : 'bg-emerald-50 border-emerald-300 text-emerald-600 hover:bg-emerald-100')"
+            :title="githubConnected ? 'GitHub 雲端同步（' + (githubSyncState === 'error' ? '同步異常，點此查看' : '已連線') + '）' : 'GitHub 雲端同步設定'"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span class="hidden sm:inline" x-text="githubConnected ? '已連線' : '雲端設定'"></span>
+            <span
+              class="w-1.5 h-1.5 rounded-full shrink-0"
+              :class="!githubConnected
+                ? 'bg-slate-300'
+                : (githubSyncState === 'error'
+                  ? 'bg-rose-500'
+                  : (githubSyncState === 'loading' ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'))"
+            ></span>
+            <span class="hidden sm:inline" x-text="!githubConnected ? '雲端設定' : (githubSyncState === 'loading' ? '同步中…' : (githubSyncState === 'error' ? '同步異常' : '已連線'))"></span>
           </button>
         </div>
 
@@ -1336,6 +1367,11 @@
         showGithubToken: false,
         _githubConnecting: false,
         githubTestResult: null,
+        githubSyncState: 'idle',      // idle | loading | ok | error
+        githubLoadError: '',
+        _githubRetryTimer: null,
+        _githubRetryCount: 0,
+        _githubAutoRetryBound: false,
         _githubSaveTimer: null,
         _githubReady: false,
 
@@ -1395,16 +1431,18 @@
           // 載入 GitHub 設定，若已連線則從雲端拉取最新資料
           this.loadGitHubConfig();
           if (this.githubConnected) {
-            this.loadFromGitHub().then(() => {
-              this._githubReady = true;
-              // 連線後自動將本地資料同步至 GitHub（建立 data.json）
-              this._debouncedGitHubSave();
-            }).catch(() => {
-              this._githubReady = true;
+            this.loadFromGitHub(false, 2, false).then((ok) => {
+              this._githubReady = ok;
+              if (ok) {
+                // 只有成功載入後才回寫，避免載入失敗時用本機資料覆蓋雲端
+                this._debouncedGitHubSave();
+              }
             });
           } else {
             this._githubReady = true;
           }
+
+          this.setupGitHubAutoRetry();
 
           if (this.classes.length > 0) {
             this.selectedClassId = this.classes[0].id;
@@ -2207,6 +2245,9 @@
           if (err && err.name === 'AbortError') {
             return '連線逾時，請確認網路狀態後再試一次。';
           }
+          if (err && err.status === 429) {
+            return 'GitHub API 使用次數已達上限，請稍後再試。';
+          }
           const msg = (err && err.message) || String(err || '');
           if (/Failed to fetch|NetworkError|Load failed|Network request failed|fetch failed/i.test(msg)) {
             return '無法連到 GitHub API（網路或瀏覽器限制）。若是手機開啟本機檔案，請改用 Chrome／Safari，或將頁面放到 https 網址（如 GitHub Pages）後再試。';
@@ -2285,57 +2326,177 @@
           return result.ok;
         },
 
-        async loadFromGitHub(showSuccessToast = true) {
-          if (!this.githubConnected) return false;
-          try {
-            const owner = (this.githubOwner || '').trim();
-            const repo = (this.githubRepo || '').trim();
-            const token = (this.githubToken || '').trim();
+        sleep(ms) {
+          return new Promise(resolve => setTimeout(resolve, ms));
+        },
 
-            const res = await this.githubFetch(`/repos/${owner}/${repo}/contents/${this.githubPath}`, {
-              headers: { 'Authorization': `token ${token}` }
-            });
-            if (res.status === 404) {
-              console.log('data.json 尚不存在於 GitHub，將使用本地資料首次建立');
-              return true;
-            }
-            if (!res.ok) {
-              let apiMessage = '';
-              try {
-                apiMessage = (await res.json()).message || '';
-              } catch (e) { /* ignore */ }
-              throw new Error(
-                res.status === 401 ? 'Token 無效或已過期' :
-                res.status === 403 ? (apiMessage || '權限不足或已達流量限制') :
-                apiMessage || `GitHub API 錯誤（HTTP ${res.status}）`
-              );
-            }
-            const data = await res.json();
-            this.githubSha = data.sha;
-            const decoded = decodeURIComponent(escape(atob(data.content)));
-            const content = JSON.parse(decoded);
-            if (content.classes && Array.isArray(content.classes) && content.classes.length > 0) {
-              this.classes = content.classes;
-            }
-            if (content.history && Array.isArray(content.history)) {
-              this.history = content.history;
-            }
-            if (content.employees && Array.isArray(content.employees)) {
-              this.employees = content.employees;
-              this.selectAllEmployeesForNewClass();
-            }
-            if (this.classes.length > 0) {
-              this.selectedClassId = this.classes[0].id;
-              this.resetAttendance();
-            }
-            if (showSuccessToast) {
-              this.showToast('已從 GitHub 載入最新資料');
-            }
-            return true;
-          } catch (e) {
-            console.error('GitHub 載入失敗:', e);
-            this.showToast('GitHub 載入失敗：' + this.describeGitHubError(e), 'error');
+        async loadFromGitHub(showSuccessToast = true, retries = 2, notifyFailure = true) {
+          if (!this.githubConnected) return false;
+
+          const owner = (this.githubOwner || '').trim();
+          const repo = (this.githubRepo || '').trim();
+          const token = (this.githubToken || '').trim();
+
+          if (!owner || !repo || !token) {
+            this.githubSyncState = 'error';
+            this.githubLoadError = '雲端設定不完整，請重新輸入擁有者、Repo 名稱與 Token。';
+            this._githubReady = false;
+            if (notifyFailure) this.showToast(this.githubLoadError, 'error');
             return false;
+          }
+
+          this.githubSyncState = 'loading';
+          this._githubReady = false;
+          let lastError = null;
+
+          for (let attempt = 0; attempt <= retries; attempt++) {
+            try {
+              const res = await this.githubFetch(`/repos/${owner}/${repo}/contents/${this.githubPath}`, {
+                headers: { 'Authorization': `token ${token}` }
+              });
+
+              if (res.status === 404) {
+                // data.json 尚未建立，之後會由本機資料自動建立
+                console.log('data.json 尚不存在於 GitHub，將使用本地資料首次建立');
+                this.githubSha = null;
+                this.githubSyncState = 'ok';
+                this.githubLoadError = '';
+                this._githubReady = true;
+                this._githubRetryCount = 0;
+                if (showSuccessToast) {
+                  this.showToast('雲端尚無資料，將以本機資料建立');
+                }
+                return true;
+              }
+
+              if (!res.ok) {
+                let apiMessage = '';
+                try {
+                  apiMessage = (await res.json()).message || '';
+                } catch (e) { /* ignore */ }
+
+                const error = new Error(
+                  res.status === 401 ? 'Token 無效或已過期（HTTP 401）' :
+                  res.status === 403 ? `權限不足或已達流量限制（HTTP 403）${apiMessage ? '：' + apiMessage : ''}` :
+                  `GitHub API 錯誤（HTTP ${res.status}）${apiMessage ? '：' + apiMessage : ''}`
+                );
+                error.status = res.status;
+                throw error;
+              }
+
+              const data = await res.json();
+              this.githubSha = data.sha || null;
+
+              let decoded = '';
+              if (data.encoding === 'base64' && data.content) {
+                decoded = decodeURIComponent(escape(atob(String(data.content).replace(/\s/g, ''))));
+              } else if (data.download_url) {
+                // 檔案較大時 GitHub 不直接回傳內容，改抓原始檔
+                const raw = await this.githubFetch(data.download_url, {
+                  headers: { 'Authorization': `token ${token}` },
+                  timeout: 20000
+                });
+                if (!raw.ok) {
+                  throw new Error(`無法下載雲端資料（HTTP ${raw.status}）`);
+                }
+                decoded = await raw.text();
+              } else {
+                throw new Error('雲端資料格式不支援（缺少內容）');
+              }
+
+              const content = JSON.parse(decoded);
+              if (content.classes && Array.isArray(content.classes) && content.classes.length > 0) {
+                this.classes = content.classes;
+              }
+              if (content.history && Array.isArray(content.history)) {
+                this.history = content.history;
+              }
+              if (content.employees && Array.isArray(content.employees)) {
+                this.employees = content.employees;
+                this.selectAllEmployeesForNewClass();
+              }
+              if (this.classes.length > 0) {
+                this.selectedClassId = this.classes[0].id;
+                this.resetAttendance();
+              }
+
+              this.githubSyncState = 'ok';
+              this.githubLoadError = '';
+              this._githubReady = true;
+              this._githubRetryCount = 0;
+              if (showSuccessToast) {
+                this.showToast('已從 GitHub 載入最新資料');
+              }
+              return true;
+            } catch (e) {
+              lastError = e;
+              const status = e && e.status;
+              const retryable = !status || status === 429 || status >= 500 || e.name === 'AbortError' || e.name === 'TypeError';
+              console.error(`GitHub 載入失敗（第 ${attempt + 1} 次）:`, e);
+              if (attempt < retries && retryable) {
+                await this.sleep(700 * (attempt + 1));
+                continue;
+              }
+              break;
+            }
+          }
+
+          this.githubSyncState = 'error';
+          this.githubLoadError = this.describeGitHubError(lastError);
+          this._githubReady = false;
+
+          if (notifyFailure) {
+            this.showToast('雲端載入失敗：' + this.githubLoadError, 'error');
+          }
+          this.scheduleGitHubRetry();
+          return false;
+        },
+
+        scheduleGitHubRetry() {
+          if (!this.githubConnected || this.githubSyncState !== 'error') return;
+          if (this._githubRetryTimer) return;
+          if (this._githubRetryCount >= 5) return;
+
+          this._githubRetryCount++;
+          this._githubRetryTimer = setTimeout(() => {
+            this._githubRetryTimer = null;
+            if (this.githubConnected && this.githubSyncState === 'error') {
+              this.loadFromGitHub(false, 1, false).then(ok => {
+                if (ok) {
+                  this._debouncedGitHubSave();
+                }
+              });
+            }
+          }, 15000);
+        },
+
+        setupGitHubAutoRetry() {
+          if (typeof window === 'undefined' || this._githubAutoRetryBound) return;
+          this._githubAutoRetryBound = true;
+
+          const retryWhenAvailable = () => {
+            if (this.githubConnected && this.githubSyncState === 'error') {
+              this._githubRetryCount = 0;
+              this.loadFromGitHub(false, 1, false).then(ok => {
+                if (ok) {
+                  this._debouncedGitHubSave();
+                  this.showToast('已重新連上 GitHub 並載入資料');
+                }
+              });
+            }
+          };
+
+          window.addEventListener('online', retryWhenAvailable);
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) retryWhenAvailable();
+          });
+        },
+
+        async reloadFromGitHub() {
+          const ok = await this.loadFromGitHub(false, 1, true);
+          if (ok) {
+            this._debouncedGitHubSave();
+            this.showToast('雲端資料已重新載入');
           }
         },
 
@@ -2357,7 +2518,15 @@
         },
 
         async saveToGitHub(silent = false) {
-          if (!this.githubConnected || !this._githubReady) return;
+          if (!this.githubConnected) return;
+
+          // 尚未成功載入雲端資料時，先嘗試載入，避免用本機資料覆蓋雲端
+          if (!this._githubReady) {
+            if (silent) return;
+            this.showToast('雲端資料尚未載入，已暫停同步以避免覆蓋雲端資料；請稍後按「重新載入雲端資料」', 'error');
+            return;
+          }
+
           try {
             const owner = (this.githubOwner || '').trim();
             const repo = (this.githubRepo || '').trim();
@@ -2397,6 +2566,9 @@
             const result = await res.json();
             this.githubSha = result.content.sha;
             this.saveGitHubConfig();
+            this.githubSyncState = 'ok';
+            this.githubLoadError = '';
+            this._githubRetryCount = 0;
 
             if (!silent) {
               this.showToast('資料已同步至 GitHub');
@@ -2439,9 +2611,18 @@
           }
 
           this.githubConnected = true;
+          this._githubReady = false;
           this.saveGitHubConfig();
-          await this.loadFromGitHub(false);
-          this._githubReady = true;
+
+          const loaded = await this.loadFromGitHub(false, 2, true);
+          this._githubReady = loaded;
+
+          if (!loaded) {
+            // 視窗保持開啟，顯示錯誤原因供使用者重試
+            this.showToast('Token 驗證通過，但雲端資料載入失敗：' + (this.githubLoadError || '請稍後重試'), 'error');
+            return;
+          }
+
           this._debouncedGitHubSave();
           this.githubTestResult = null;
           this.showGitHubSettings = false;
@@ -2455,6 +2636,13 @@
           this.githubSha = null;
           this._githubReady = false;
           this.githubTestResult = null;
+          this.githubSyncState = 'idle';
+          this.githubLoadError = '';
+          this._githubRetryCount = 0;
+          if (this._githubRetryTimer) {
+            clearTimeout(this._githubRetryTimer);
+            this._githubRetryTimer = null;
+          }
           localStorage.removeItem('github_config');
           this.showGitHubSettings = false;
           this.showGithubToken = false;
