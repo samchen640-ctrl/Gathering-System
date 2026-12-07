@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="dark">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,14 +18,14 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0f172a;
+      background: #f1f5f9;
     }
     ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #cbd5e1;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #475569;
+      background: #94a3b8;
     }
     /* 漸變與彈窗動畫 */
     @keyframes scaleUp {
@@ -37,7 +37,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="bg-gradient-to-br from-slate-100 via-slate-50 to-amber-50/70 text-slate-900 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200/70 selection:text-amber-900">
 
   <!-- x-cloak 在 Alpine 成功啟動後會自動被移除 -->
   <div x-data="dinnerApp()" x-init="init()" x-cloak class="min-h-screen flex flex-col">
@@ -51,9 +51,9 @@
       x-transition:leave="transition ease-in duration-200 transform translate-y-2 opacity-0"
       class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3.5 rounded-2xl shadow-2xl border transition-all duration-300"
       :class="{
-        'bg-emerald-950/90 border-emerald-500/40 text-emerald-200': toast && toast.type === 'success',
-        'bg-rose-950/90 border-rose-500/40 text-rose-200': toast && toast.type === 'error',
-        'bg-amber-950/90 border-amber-500/40 text-amber-250': toast && toast.type === 'info'
+        'bg-emerald-100/90 border-emerald-500/40 text-emerald-800': toast && toast.type === 'success',
+        'bg-rose-100/90 border-rose-500/40 text-rose-800': toast && toast.type === 'error',
+        'bg-amber-100/90 border-amber-500/40 text-amber-800': toast && toast.type === 'info'
       }"
     >
       <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -65,31 +65,31 @@
     <!-- 自訂確認視窗 -->
     <div 
       x-show="confirmModal.show" 
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
       x-transition
     >
-      <div class="bg-slate-950 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-scale-up p-6 space-y-4">
+      <div class="bg-white border border-slate-200 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-scale-up p-6 space-y-4">
         <div class="flex items-start gap-3">
-          <div class="bg-amber-950 text-amber-400 p-2 rounded-xl border border-amber-800/40 shrink-0">
+          <div class="bg-amber-100 text-amber-600 p-2 rounded-xl border border-amber-200/40 shrink-0">
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
           </div>
           <div>
-            <h4 class="text-base font-bold text-white" x-text="confirmModal.title">確認操作</h4>
-            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed" x-text="confirmModal.message"></p>
+            <h4 class="text-base font-bold text-slate-900" x-text="confirmModal.title">確認操作</h4>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" x-text="confirmModal.message"></p>
           </div>
         </div>
         <div class="flex justify-end gap-2.5 pt-2">
           <button 
             @click="confirmModal.show = false" 
-            class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs font-semibold px-4 py-2 rounded-xl border border-slate-800 hover:border-slate-700 transition"
+            class="bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-300 transition"
           >
             取消
           </button>
           <button 
             @click="triggerConfirmAction()" 
-            class="bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-amber-950/20"
+            class="bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold px-4 py-2 rounded-xl transition shadow-lg shadow-amber-500/20"
           >
             確定執行
           </button>
@@ -100,18 +100,18 @@
     <!-- GitHub 雲端同步設定彈窗 -->
     <div
       x-show="showGitHubSettings"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
       x-transition
     >
-      <div class="bg-slate-950 border border-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-scale-up p-6 space-y-5">
+      <div class="bg-white border border-slate-200 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-scale-up p-6 space-y-5">
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             </svg>
             GitHub 雲端同步
           </h3>
-          <button @click="showGitHubSettings = false" class="bg-slate-900 hover:bg-slate-800 p-1.5 rounded-xl text-slate-400 hover:text-white transition">
+          <button @click="showGitHubSettings = false" class="bg-slate-50 hover:bg-slate-100 p-1.5 rounded-xl text-slate-500 hover:text-slate-900 transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -120,52 +120,52 @@
 
         <div class="space-y-3">
           <div>
-            <label class="block text-xs text-slate-400 mb-1.5 font-medium">Repository 擁有者</label>
+            <label class="block text-xs text-slate-500 mb-1.5 font-medium">Repository 擁有者</label>
             <input type="text" x-model="githubOwner" placeholder="例如: samchen640-ctrl"
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition font-sans"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
               :disabled="githubConnected" />
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1.5 font-medium">Repository 名稱</label>
+            <label class="block text-xs text-slate-500 mb-1.5 font-medium">Repository 名稱</label>
             <input type="text" x-model="githubRepo" placeholder="例如: Gathering-System"
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition font-sans"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
               :disabled="githubConnected" />
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1.5 font-medium">
+            <label class="block text-xs text-slate-500 mb-1.5 font-medium">
               GitHub Personal Access Token
-              <a href="https://github.com/settings/tokens/new?scopes=repo&description=Gathering-System" target="_blank" class="text-amber-400 hover:text-amber-300 underline ml-1">產生 Token</a>
+              <a href="https://github.com/settings/tokens/new?scopes=repo&description=Gathering-System" target="_blank" class="text-amber-600 hover:text-amber-700 underline ml-1">產生 Token</a>
             </label>
             <input type="password" x-model="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition font-sans"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
               :disabled="githubConnected" />
           </div>
         </div>
 
         <template x-if="githubConnected">
-          <div class="bg-emerald-950/30 border border-emerald-800/40 rounded-xl px-4 py-3 flex items-center gap-2">
-            <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <div class="bg-emerald-50 border border-emerald-200/40 rounded-xl px-4 py-3 flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span class="text-xs text-emerald-300">已連線至 <b class="font-bold" x-text="`${githubOwner}/${githubRepo}`"></b></span>
+            <span class="text-xs text-emerald-700">已連線至 <b class="font-bold" x-text="`${githubOwner}/${githubRepo}`"></b></span>
           </div>
         </template>
 
         <div class="flex justify-end gap-2.5 pt-1">
           <template x-if="githubConnected">
             <button @click="disconnectGitHub()"
-              class="bg-rose-950/40 hover:bg-rose-950/60 text-rose-300 border border-rose-800/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
               中斷連線
             </button>
           </template>
           <template x-if="!githubConnected">
             <button @click="connectGitHub()"
-              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-950/20">
+              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
               連線並同步
             </button>
           </template>
           <button @click="showGitHubSettings = false"
-            class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+            class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
             關閉
           </button>
         </div>
@@ -173,77 +173,87 @@
     </div>
 
     <!-- 頂部導航 -->
-    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-40">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
-        
-        <!-- Logo -->
-        <div class="flex items-center gap-3">
-          <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-2.5 rounded-2xl shadow-lg shadow-amber-500/10 flex items-center justify-center">
-            <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 0a3 3 0 100-6 3 3 0 000 6z" />
+    <header class="border-b border-slate-200 bg-white/90 backdrop-blur sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-3">
+
+        <!-- 品牌 + 雲端設定 -->
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-2.5 rounded-2xl shadow-lg shadow-amber-500/20 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9s2.015-9 4.5-9m0 0a3 3 0 100-6 3 3 0 000 6z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-slate-900 to-amber-600 bg-clip-text text-transparent truncate">
+                聚餐與活動智慧點名系統
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-500 truncate">員工名單、聚餐報到與出席統計，一站搞定</p>
+            </div>
+          </div>
+
+          <!-- GitHub 雲端同步按鈕 -->
+          <button
+            @click="showGitHubSettings = true"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border shrink-0"
+            :class="githubConnected ? 'bg-emerald-50 border-emerald-300 text-emerald-600 hover:bg-emerald-100' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-700 hover:border-slate-300'"
+            title="GitHub 雲端同步設定"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-          </div>
-          <div>
-            <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-amber-200 bg-clip-text text-transparent">
-              聚餐與活動智慧點名系統
-            </h1>
-            <p class="text-xs text-slate-400">專為派對、春酒、同學會設計的智慧報到助理</p>
-          </div>
+            <span class="hidden sm:inline" x-text="githubConnected ? '已連線' : '雲端設定'"></span>
+          </button>
         </div>
 
-        <!-- 聚餐活動選擇器 -->
-        <template x-if="classes && classes.length > 0">
-          <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 w-full md:w-auto">
-            <span class="text-xs text-slate-400 whitespace-nowrap">當前活動：</span>
-            <select
-              x-model="selectedClassId"
-              class="bg-transparent text-sm font-semibold text-amber-400 focus:outline-none cursor-pointer pr-4 w-full md:w-auto appearance-none font-sans"
+        <!-- 分頁切換 + 聚餐活動選擇器 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <nav class="grid grid-cols-4 sm:flex bg-slate-50 p-1 rounded-xl border border-slate-200 sm:w-auto">
+            <button
+              @click="activeTab = 'rollcall'"
+              class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all whitespace-nowrap"
+              :class="activeTab === 'rollcall' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'"
             >
-              <template x-for="c in classes" :key="c.id">
-                <option :value="c.id" class="bg-slate-900 text-slate-200" x-text="`${c.name} (${c.students ? c.students.length : 0}人)`"></option>
-              </template>
-            </select>
-          </div>
-        </template>
+              報到登記
+            </button>
+            <button
+              @click="activeTab = 'classes'"
+              class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all whitespace-nowrap"
+              :class="activeTab === 'classes' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'"
+            >
+              名單維護
+            </button>
+            <button
+              @click="activeTab = 'employees'"
+              class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all whitespace-nowrap"
+              :class="activeTab === 'employees' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'"
+            >
+              員工資料
+            </button>
+            <button
+              @click="activeTab = 'history'"
+              class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all whitespace-nowrap"
+              :class="activeTab === 'history' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/20' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'"
+            >
+              聚餐歷史
+            </button>
+          </nav>
 
-        <!-- 分頁切換 -->
-        <nav class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
-          <button
-            @click="activeTab = 'rollcall'"
-            class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all"
-            :class="activeTab === 'rollcall' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/10' : 'text-slate-400 hover:text-white hover:bg-slate-800'"
-          >
-            報到登記
-          </button>
-          <button
-            @click="activeTab = 'classes'"
-            class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all"
-            :class="activeTab === 'classes' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/10' : 'text-slate-400 hover:text-white hover:bg-slate-800'"
-          >
-            名單維護
-          </button>
-          <button
-            @click="activeTab = 'history'"
-            class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all"
-            :class="activeTab === 'history' ? 'bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-500/10' : 'text-slate-400 hover:text-white hover:bg-slate-800'"
-          >
-            聚餐歷史
-          </button>
-        </nav>
-
-        <!-- GitHub 雲端同步按鈕 -->
-        <button
-          @click="showGitHubSettings = true"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border"
-          :class="githubConnected ? 'bg-emerald-950/40 border-emerald-700/50 text-emerald-400 hover:bg-emerald-900/50' : 'bg-slate-900 border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700'"
-          title="GitHub 雲端同步設定"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span class="hidden sm:inline" x-text="githubConnected ? '已連線' : '雲端設定'"></span>
-        </button>
+          <template x-if="classes && classes.length > 0">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 w-full sm:w-auto sm:max-w-xs shrink-0">
+              <span class="text-xs text-slate-500 whitespace-nowrap">當前活動：</span>
+              <select
+                x-model="selectedClassId"
+                class="bg-transparent text-sm font-semibold text-amber-600 focus:outline-none cursor-pointer pr-4 w-full min-w-0 appearance-none font-sans truncate"
+              >
+                <template x-for="c in classes" :key="c.id">
+                  <option :value="c.id" class="bg-white text-slate-800" x-text="`${c.name} (${c.students ? c.students.length : 0}人)`"></option>
+                </template>
+              </select>
+            </div>
+          </template>
+        </div>
 
       </div>
     </header>
@@ -254,7 +264,7 @@
       <div x-show="activeTab === 'rollcall'" class="space-y-6">
         
         <!-- 出席率統計與快速操作滿版面板 -->
-        <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl relative overflow-hidden">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl relative overflow-hidden">
           <div class="absolute -top-12 -right-12 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl pointer-events-none"></div>
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             
@@ -262,41 +272,41 @@
               <!-- 圓形出席率 -->
               <div class="relative flex items-center justify-center shrink-0">
                 <svg class="w-24 h-24 transform -rotate-90">
-                  <circle cx="48" cy="48" r="40" stroke="#1e293b" stroke-width="8" fill="transparent" />
+                  <circle cx="48" cy="48" r="40" stroke="#e2e8f0" stroke-width="8" fill="transparent" />
                   <circle cx="48" cy="48" r="40" stroke="#d97706" stroke-width="8" fill="transparent"
                     :stroke-dasharray="2 * Math.PI * 40"
                     :stroke-dashoffset="2 * Math.PI * 40 * (1 - (getStats().total > 0 ? (getStats().present / getStats().total) : 0))"
                     class="transition-all duration-500 ease-out"
                   />
                 </svg>
-                <span class="absolute text-xl font-extrabold text-white" x-text="`${getStats().total > 0 ? Math.round((getStats().present / getStats().total) * 100) : 0}%`"></span>
+                <span class="absolute text-xl font-extrabold text-slate-900" x-text="`${getStats().total > 0 ? Math.round((getStats().present / getStats().total) * 100) : 0}%`"></span>
               </div>
 
               <!-- 數字指標 -->
               <div class="grid grid-cols-2 gap-4 sm:gap-6 flex-grow w-full md:w-auto">
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/40 text-center">
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/40 text-center">
                   <span class="text-[10px] text-slate-500 block mb-1">🟢 已到賓客</span>
-                  <span class="text-base font-bold text-emerald-400" x-text="`${getStats().present} 人`"></span>
+                  <span class="text-base font-bold text-emerald-600" x-text="`${getStats().present} 人`"></span>
                 </div>
-                <div class="bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800/40 text-center">
+                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/40 text-center">
                   <span class="text-[10px] text-slate-500 block mb-1">🔴 未到賓客</span>
-                  <span class="text-base font-bold text-rose-400" x-text="`${getStats().absent} 人`"></span>
+                  <span class="text-base font-bold text-rose-600" x-text="`${getStats().absent} 人`"></span>
                 </div>
 
               </div>
             </div>
 
             <!-- 快速操作區 -->
-            <div class="flex sm:flex-row lg:flex-col gap-3 shrink-0 w-full lg:w-auto border-t lg:border-t-0 lg:border-l border-slate-800/60 pt-4 lg:pt-0 lg:pl-6">
+            <div class="flex sm:flex-row lg:flex-col gap-3 shrink-0 w-full lg:w-auto border-t lg:border-t-0 lg:border-l border-slate-200/60 pt-4 lg:pt-0 lg:pl-6">
               <button 
                 @click="setAllStatus('present')"
-                class="flex-1 lg:w-40 bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs py-3 px-4 rounded-xl transition font-semibold text-slate-200"
+                class="flex-1 lg:w-40 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs py-3 px-4 rounded-xl transition font-semibold text-emerald-700"
               >
                 全員出席登記
               </button>
               <button 
                 @click="resetAttendance()"
-                class="flex-1 lg:w-40 bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-slate-700 text-xs py-3 px-4 rounded-xl transition font-semibold text-slate-400 hover:text-white flex items-center justify-center gap-1.5"
+                class="flex-1 lg:w-40 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-xs py-3 px-4 rounded-xl transition font-semibold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5"
                 title="重設今日登記"
               >
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -309,18 +319,18 @@
           </div>
         </div>
 
-        <div class="bg-slate-950 border border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
           
-          <div class="px-6 py-5 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="px-6 py-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg font-bold text-white">報到名冊</h2>
-              <p class="text-xs text-slate-400">點擊按鈕直接切換報到狀態</p>
+              <h2 class="text-lg font-bold text-slate-900">報到名冊</h2>
+              <p class="text-xs text-slate-500">點擊按鈕直接切換報到狀態</p>
             </div>
             
             <button
               @click="handleSaveAttendance()"
               :disabled="!currentClass || !currentClass.students || currentClass.students.length === 0"
-              class="bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2"
+              class="bg-amber-500 hover:bg-amber-400 disabled:bg-slate-100 disabled:text-slate-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
@@ -332,18 +342,18 @@
           <!-- 成員列表 -->
           <template x-if="!currentClass || !currentClass.students || currentClass.students.length === 0">
             <div class="p-16 text-center space-y-4">
-              <div class="bg-slate-900 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-slate-500">
+              <div class="bg-slate-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-slate-500">
                 <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
               </div>
               <div>
-                <h4 class="text-slate-300 font-medium">名單空空如也！</h4>
+                <h4 class="text-slate-700 font-medium">名單空空如也！</h4>
                 <p class="text-xs text-slate-500 mt-1">請切換至「名單維護」分頁快速新增或直接匯入 Excel 人員清單。</p>
               </div>
               <button
                 @click="activeTab = 'classes'"
-                class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 text-xs px-4 py-2 rounded-lg transition"
+                class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 text-xs px-4 py-2 rounded-lg transition"
               >
                 前往新增名單
               </button>
@@ -351,16 +361,16 @@
           </template>
 
           <template x-if="currentClass && currentClass.students && currentClass.students.length > 0">
-            <div class="divide-y divide-slate-800/60 max-h-[500px] overflow-y-auto">
+            <div class="divide-y divide-slate-200/60 max-h-[500px] overflow-y-auto">
               <template x-for="student in (currentClass ? currentClass.students : [])" :key="student.id">
                 <div 
-                  class="px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 hover:bg-slate-900/40 transition"
-                  :class="attendance[student.id] === 'absent' ? 'bg-rose-950/5' : ''"
+                  class="px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 hover:bg-slate-50 transition"
+                  :class="attendance[student.id] === 'absent' ? 'bg-rose-50/60' : ''"
                 >
                   <div class="flex items-center gap-4 w-full sm:w-auto">
-                    <span class="text-xs font-mono bg-slate-800 text-slate-400 w-8 h-8 flex items-center justify-center rounded-lg" x-text="student.number"></span>
+                    <span class="text-xs font-mono bg-slate-100 text-slate-500 w-8 h-8 flex items-center justify-center rounded-lg" x-text="student.number"></span>
                     <div>
-                      <span class="font-semibold text-white text-base tracking-wide" x-text="student.name"></span>
+                      <span class="font-semibold text-slate-900 text-base tracking-wide" x-text="student.name"></span>
                     </div>
                   </div>
 
@@ -370,8 +380,8 @@
                       @click="handleStatusChange(student.id, 'present')"
                       class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border"
                       :class="attendance[student.id] === 'present' 
-                        ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500' 
-                        : 'bg-slate-900 text-slate-400 border-transparent hover:bg-slate-800'"
+                        ? 'bg-emerald-100 text-emerald-700 border-emerald-500' 
+                        : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'"
                     >
                       已到
                     </button>
@@ -379,8 +389,8 @@
                       @click="handleStatusChange(student.id, 'absent')"
                       class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border"
                       :class="attendance[student.id] === 'absent' 
-                        ? 'bg-rose-950/80 text-rose-300 border-rose-500' 
-                        : 'bg-slate-900 text-slate-400 border-transparent hover:bg-slate-800'"
+                        ? 'bg-rose-100 text-rose-600 border-rose-500' 
+                        : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'"
                     >
                       未到
                     </button>
@@ -399,26 +409,75 @@
         
         <div class="space-y-6">
           <!-- 建立新聚餐 -->
-          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl">
-            <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-              <svg class="w-4.5 h-4.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
               建立新聚餐活動
             </h3>
             <form @submit.prevent="handleCreateClass()" class="space-y-3">
               <div>
-                <label class="block text-xs text-slate-400 mb-1.5 font-medium">聚餐 / 活動名稱</label>
+                <label class="block text-xs text-slate-500 mb-1.5 font-medium">聚餐 / 活動名稱</label>
                 <input
                   type="text"
                   placeholder="例如: 2026公司尾牙、老友叙舊"
                   x-model="newClassName"
-                  class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200 transition"
                 />
               </div>
+
+              <!-- 自動帶入員工名單 -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="block text-xs text-slate-500 font-medium">帶入員工名單</label>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      @click="selectAllEmployeesForNewClass()"
+                      class="text-[10px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md transition"
+                    >
+                      全選
+                    </button>
+                    <button
+                      type="button"
+                      @click="clearNewClassEmployees()"
+                      class="text-[10px] font-semibold text-slate-500 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md transition"
+                    >
+                      清除
+                    </button>
+                  </div>
+                </div>
+
+                <template x-if="employees.length === 0">
+                  <p class="text-[11px] text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl px-3 py-3 leading-relaxed">
+                    目前沒有員工資料，可先到「員工資料」分頁建立，建立活動時就能一鍵帶入。
+                  </p>
+                </template>
+
+                <template x-if="employees.length > 0">
+                  <div class="max-h-40 overflow-y-auto bg-slate-50 border border-slate-200 rounded-xl divide-y divide-slate-200">
+                    <template x-for="emp in employees" :key="emp.id">
+                      <label class="flex items-center gap-2.5 px-3 py-2 cursor-pointer hover:bg-white transition">
+                        <input
+                          type="checkbox"
+                          class="w-3.5 h-3.5 accent-amber-600 cursor-pointer"
+                          :checked="newClassEmployeeIds.includes(emp.id)"
+                          @change="toggleNewClassEmployee(emp.id)"
+                        />
+                        <span class="text-xs font-medium text-slate-700 truncate" x-text="emp.name"></span>
+                        <span class="ml-auto text-[10px] text-slate-400 truncate shrink-0 max-w-[90px]" x-text="emp.department || ''"></span>
+                      </label>
+                    </template>
+                  </div>
+                </template>
+
+                <p class="text-[10px] text-slate-400 mt-1.5" x-text="`已選擇 ${newClassEmployeeIds.length} 位員工`"></p>
+              </div>
+
               <button
                 type="submit"
-                class="w-full bg-amber-600 hover:bg-amber-500 text-slate-950 text-sm font-bold py-2.5 rounded-xl transition"
+                class="w-full bg-amber-600 hover:bg-amber-500 text-slate-950 text-sm font-bold py-2.5 rounded-xl transition shadow-md shadow-amber-500/20"
               >
                 建立聚餐
               </button>
@@ -426,15 +485,15 @@
           </div>
 
           <!-- 現有聚餐清單 -->
-          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl">
-            <h3 class="text-base font-bold text-white mb-3">現有聚會清單</h3>
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-3">現有聚會清單</h3>
             <div class="space-y-2">
               <template x-for="c in classes" :key="c.id">
                 <div 
                   class="flex items-center justify-between p-3 rounded-xl border transition cursor-pointer"
                   :class="c.id === selectedClassId 
-                    ? 'bg-amber-950/30 border-amber-500 text-amber-300' 
-                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'"
+                    ? 'bg-amber-50 border-amber-500 text-amber-700' 
+                    : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300 hover:text-slate-800'"
                   @click="selectedClassId = c.id"
                 >
                   <div class="flex items-center gap-3">
@@ -448,7 +507,7 @@
                   </div>
                   <button
                     @click.stop="confirmDeleteClass(c.id)"
-                    class="text-slate-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-slate-800/80 transition"
+                    class="text-slate-500 hover:text-rose-600 p-1.5 rounded-lg hover:bg-slate-100/80 transition"
                     title="刪除此活動"
                   >
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -466,24 +525,38 @@
         <div class="lg:col-span-2 space-y-6">
           
           <template x-if="currentClass">
-            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
               
-              <div class="border-b border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <div class="border-b border-slate-200 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <div>
-                  <h2 class="text-lg font-bold text-white" x-text="currentClass ? `${currentClass.name} — 名單管理` : ''"></h2>
-                  <p class="text-xs text-slate-400">支援手動新增、LINE接龍、或是 Excel 一鍵檔案匯入，系統將全自動編號</p>
+                  <h2 class="text-lg font-bold text-slate-900" x-text="currentClass ? `${currentClass.name} — 名單管理` : ''"></h2>
+                  <p class="text-xs text-slate-500">支援手動新增、LINE接龍、或是 Excel 一鍵檔案匯入，系統將全自動編號</p>
                 </div>
-                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1 rounded-full font-mono" x-text="currentClass ? `共 ${currentClass.students ? currentClass.students.length : 0} 人` : '共 0 人'"></span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    @click="importAllEmployeesToCurrentClass()"
+                    :disabled="!employees || employees.length === 0"
+                    class="flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 disabled:bg-slate-100 disabled:text-slate-400 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-3 py-1.5 rounded-lg transition"
+                    title="將員工資料庫中尚未加入本活動的人員一次帶入"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                    </svg>
+                    帶入員工名單
+                  </button>
+                  <span class="bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full font-mono" x-text="currentClass ? `共 ${currentClass.students ? currentClass.students.length : 0} 人` : '共 0 人'"></span>
+                </div>
               </div>
 
               <!-- 新增成員表單 (3 欄佈局) -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 
                 <!-- 方法一：手動新增成員 (自動編號) -->
-                <div class="bg-slate-900/40 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl flex flex-col justify-between">
                   <div>
-                    <h4 class="text-xs font-bold text-slate-300 mb-3 flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <h4 class="text-xs font-bold text-slate-700 mb-3 flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                       </svg>
                       方法一：手動新增 (自動編號)
@@ -494,13 +567,13 @@
                           type="text"
                           placeholder="輸入姓名 (例如: 王大同)"
                           x-model="newStudentName"
-                          class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                          class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                           required
                         />
                       </div>
                       <button
                         type="submit"
-                        class="w-full bg-slate-850 hover:bg-slate-800 text-amber-400 text-xs font-semibold py-2 rounded-lg transition border border-slate-800 hover:border-amber-500/20"
+                        class="w-full bg-slate-100 hover:bg-slate-100 text-amber-600 text-xs font-semibold py-2 rounded-lg transition border border-slate-200 hover:border-amber-500/20"
                       >
                         加入此活動
                       </button>
@@ -509,10 +582,10 @@
                 </div>
 
                 <!-- 方法二：LINE 接龍貼上 -->
-                <div class="bg-slate-900/40 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl flex flex-col justify-between">
                   <div>
-                    <h4 class="text-xs font-bold text-slate-300 mb-3 flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <h4 class="text-xs font-bold text-slate-700 mb-3 flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
                       方法二：LINE接龍名單
@@ -522,11 +595,11 @@
                         rows="2"
                         placeholder="複製群組接龍貼上：&#10;1. Jerry&#10;2. 王小明 +1"
                         x-model="bulkInput"
-                        class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-amber-500 resize-none font-sans"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 resize-none font-sans"
                       ></textarea>
                       <button
                         @click="handleBulkImport()"
-                        class="w-full bg-amber-600/10 hover:bg-amber-600/20 text-amber-300 text-xs font-semibold py-1.5 rounded-lg transition border border-amber-500/10"
+                        class="w-full bg-amber-600/10 hover:bg-amber-600/20 text-amber-700 text-xs font-semibold py-1.5 rounded-lg transition border border-amber-500/10"
                       >
                         智能批次解析
                       </button>
@@ -535,21 +608,21 @@
                 </div>
 
                 <!-- 方法三：Excel 智慧檔案匯入 -->
-                <div class="bg-slate-900/40 border border-slate-800 p-4 rounded-2xl flex flex-col justify-between">
+                <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl flex flex-col justify-between">
                   <div>
-                    <h4 class="text-xs font-bold text-slate-300 mb-3 flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <h4 class="text-xs font-bold text-slate-700 mb-3 flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                       </svg>
                       方法三：匯入 Excel 檔案
                     </h4>
                     <div class="space-y-2">
-                      <label class="flex flex-col items-center justify-center w-full h-24 border border-dashed border-slate-800 hover:border-amber-500/50 rounded-xl cursor-pointer bg-slate-900/30 hover:bg-slate-900/50 transition">
+                      <label class="flex flex-col items-center justify-center w-full h-24 border border-dashed border-slate-200 hover:border-amber-500/50 rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-50 transition">
                         <div class="flex flex-col items-center justify-center pt-3 pb-3 text-center">
-                          <svg class="w-6 h-6 text-emerald-500 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <svg class="w-6 h-6 text-emerald-600 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                           </svg>
-                          <span class="text-[10px] text-slate-400 font-semibold block">點擊選取或拖曳上傳</span>
+                          <span class="text-[10px] text-slate-500 font-semibold block">點擊選取或拖曳上傳</span>
                           <span class="text-[8px] text-slate-500 mt-0.5 block">支援 .xlsx, .xlsm, .xls</span>
                         </div>
                         <input 
@@ -567,30 +640,41 @@
 
               <!-- 賓客名單 -->
               <div>
-                <h3 class="text-sm font-bold text-slate-300 mb-3">賓客名單</h3>
+                <h3 class="text-sm font-bold text-slate-700 mb-3">賓客名單</h3>
                 <template x-if="!currentClass || !currentClass.students || currentClass.students.length === 0">
-                  <div class="p-8 text-center border border-dashed border-slate-800 rounded-2xl">
+                  <div class="p-8 text-center border border-dashed border-slate-200 rounded-2xl">
                     <p class="text-xs text-slate-500">此活動尚未添加任何人員，快在上方新增吧！</p>
                   </div>
                 </template>
                 <template x-if="currentClass && currentClass.students && currentClass.students.length > 0">
                   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
                     <template x-for="student in (currentClass ? currentClass.students : [])" :key="student.id">
-                      <div class="bg-slate-900/60 border border-slate-800 px-3 py-2.5 rounded-xl flex items-center justify-between transition">
+                      <div class="bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl flex items-center justify-between transition">
                         <div class="flex items-center gap-2 overflow-hidden">
                           <!-- 永遠維持完美排序的動態序號 -->
-                          <span class="text-[10px] font-mono bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded shrink-0" x-text="student.number"></span>
-                          <span class="text-sm font-semibold text-slate-200 truncate" x-text="student.name"></span>
+                          <span class="text-[10px] font-mono bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded shrink-0" x-text="student.number"></span>
+                          <span class="text-sm font-semibold text-slate-800 truncate" x-text="student.name"></span>
                         </div>
-                        <button
-                          @click="handleDeleteStudent(student.id)"
-                          class="text-slate-500 hover:text-rose-400 p-1 rounded hover:bg-slate-800 shrink-0 transition"
-                          title="移除成員"
-                        >
-                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                          </svg>
-                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button
+                            @click="addStudentToEmployees(student)"
+                            class="text-slate-400 hover:text-emerald-600 p-1 rounded hover:bg-emerald-50 shrink-0 transition"
+                            title="加入員工資料庫"
+                          >
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                            </svg>
+                          </button>
+                          <button
+                            @click="handleDeleteStudent(student.id)"
+                            class="text-slate-400 hover:text-rose-600 p-1 rounded hover:bg-rose-50 shrink-0 transition"
+                            title="移除成員"
+                          >
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        </div>
                       </div>
                     </template>
                   </div>
@@ -601,7 +685,7 @@
           </template>
 
           <template x-if="!currentClass">
-            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-16 text-center text-slate-500">
+            <div class="bg-white border border-slate-200 rounded-3xl p-16 text-center text-slate-500">
               請先在左側建立或選取一個聚餐活動
             </div>
           </template>
@@ -610,19 +694,180 @@
 
       </div>
 
-      <!-- ================= 3. 聚餐歷史分頁 ================= -->
-      <div x-show="activeTab === 'history'" class="bg-slate-950 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-6">
+      <!-- ================= 3. 員工資料分頁 ================= -->
+      <div x-show="activeTab === 'employees'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="space-y-6">
+          <!-- 新增員工 -->
+          <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              新增員工資料
+            </h3>
+            <form @submit.prevent="handleAddEmployee()" class="space-y-3">
+              <div>
+                <label class="block text-xs text-slate-500 mb-1.5 font-medium">員工姓名</label>
+                <input
+                  type="text"
+                  placeholder="例如: 王大同"
+                  x-model="newEmployeeName"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-500 mb-1.5 font-medium">部門 / 職稱 <span class="text-slate-400 font-normal">（選填）</span></label>
+                <input
+                  type="text"
+                  placeholder="例如: 業務部 / 專員"
+                  x-model="newEmployeeDept"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl transition shadow-md shadow-emerald-500/20"
+              >
+                加入員工資料庫
+              </button>
+            </form>
+
+            <!-- 批次貼上 -->
+            <div class="mt-5 pt-5 border-t border-slate-200">
+              <h4 class="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                批次貼上員工名單
+              </h4>
+              <p class="text-[10px] text-slate-400 mb-2 leading-relaxed">每行一位，支援「1. 王大同」或「王大同,業務部」格式</p>
+              <textarea
+                rows="3"
+                placeholder="1. 王大同,業務部&#10;2. 陳小美,行銷部&#10;林志明"
+                x-model="bulkEmployeeInput"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 resize-none font-sans"
+              ></textarea>
+              <button
+                type="button"
+                @click="handleBulkEmployeeImport()"
+                class="w-full mt-2 bg-amber-600/10 hover:bg-amber-600/20 text-amber-700 text-xs font-semibold py-2 rounded-lg transition border border-amber-500/20"
+              >
+                批次解析加入
+              </button>
+            </div>
+          </div>
+
+          <!-- 使用說明 -->
+          <div class="bg-amber-50 border border-amber-200 rounded-3xl p-5">
+            <h4 class="text-xs font-bold text-amber-800 mb-2 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              使用小提醒
+            </h4>
+            <ul class="text-[11px] text-amber-700 leading-relaxed space-y-1.5 list-disc pl-4">
+              <li>員工資料會存在本機瀏覽器，連線 GitHub 後也會一併同步。</li>
+              <li>建立新活動時，系統預設勾選全部員工，可自行取消不參加的人。</li>
+              <li>在「名單維護」可按「帶入員工名單」，補進尚未加入活動的員工。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 員工清單 -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-3xl p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">員工資料庫</h2>
+              <p class="text-xs text-slate-500">集中維護公司員工名單，建立活動時可直接勾選帶入</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs px-3 py-1 rounded-full font-mono" x-text="`共 ${employees.length} 人`"></span>
+              <template x-if="employees.length > 0">
+                <button
+                  @click="confirmClearEmployees()"
+                  class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-semibold px-3 py-1.5 rounded-lg transition"
+                >
+                  清空全部
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <div class="relative mb-4">
+            <input
+              type="text"
+              placeholder="搜尋員工姓名或部門..."
+              x-model="employeeSearch"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <template x-if="employees.length === 0">
+            <div class="p-12 text-center border border-dashed border-slate-200 rounded-2xl space-y-3">
+              <div class="bg-slate-100 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
+                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-slate-700">員工資料庫還是空的</p>
+                <p class="text-xs text-slate-400 mt-1">用左側表單新增，或批次貼上既有員工名單。</p>
+              </div>
+            </div>
+          </template>
+
+          <template x-if="employees.length > 0 && filteredEmployees.length === 0">
+            <div class="p-10 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-2xl">
+              查無符合搜尋條件的員工。
+            </div>
+          </template>
+
+          <template x-if="filteredEmployees.length > 0">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[520px] overflow-y-auto pr-1">
+              <template x-for="emp in filteredEmployees" :key="emp.id">
+                <div class="bg-slate-50 border border-slate-200 px-3 py-2.5 rounded-xl flex items-center gap-3 hover:border-amber-300 hover:bg-amber-50/40 transition">
+                  <span
+                    class="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white text-xs font-bold flex items-center justify-center shadow-sm"
+                    x-text="getEmployeeInitial(emp.name)"
+                  ></span>
+                  <div class="min-w-0 flex-grow">
+                    <p class="text-sm font-semibold text-slate-800 truncate" x-text="emp.name"></p>
+                    <p class="text-[10px] text-slate-400 truncate" x-text="emp.department || '未填部門'"></p>
+                  </div>
+                  <button
+                    @click="confirmDeleteEmployee(emp.id)"
+                    class="text-slate-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 shrink-0 transition"
+                    title="移除此員工"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+
+      </div>
+
+      <!-- ================= 4. 聚餐歷史分頁 ================= -->
+      <div x-show="activeTab === 'history'" class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xl space-y-6">
         
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-5">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-200 pb-5">
           <div>
-            <h2 class="text-lg font-bold text-white">聚餐紀錄大本營</h2>
-            <p class="text-xs text-slate-400">輕鬆過濾、查詢或匯出以往聚會出勤統計</p>
+            <h2 class="text-lg font-bold text-slate-900">聚餐紀錄大本營</h2>
+            <p class="text-xs text-slate-500">輕鬆過濾、查詢或匯出以往聚會出勤統計</p>
           </div>
           
           <template x-if="history && history.length > 0">
             <button
               @click="confirmClearAllHistory()"
-              class="bg-rose-950/40 hover:bg-rose-950/60 text-rose-300 border border-rose-800/80 text-xs px-4 py-2.5 rounded-xl transition font-semibold"
+              class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs px-4 py-2.5 rounded-xl transition font-semibold"
             >
               清除所有歷史
             </button>
@@ -631,12 +876,12 @@
 
         <!-- 智慧搜尋面板 -->
         <template x-if="history && history.length > 0">
-          <div class="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-4">
             
             <!-- 活動名稱/日期 -->
             <div>
-              <label class="block text-xs text-slate-400 mb-1.5 font-medium flex items-center gap-1">
-                <svg class="w-3 h-3 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <label class="block text-xs text-slate-500 mb-1.5 font-medium flex items-center gap-1">
+                <svg class="w-3 h-3 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 搜尋聚會名稱或日期
@@ -646,7 +891,7 @@
                   type="text"
                   placeholder="輸入關鍵字 (如：春酒、2026/05)"
                   x-model="historySearchTerm"
-                  class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 transition font-sans"
+                  class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
                 />
                 <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -656,8 +901,8 @@
 
             <!-- 特定賓客追蹤 -->
             <div>
-              <label class="block text-xs text-slate-400 mb-1.5 font-medium flex items-center gap-1">
-                <svg class="w-3 h-3 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <label class="block text-xs text-slate-500 mb-1.5 font-medium flex items-center gap-1">
+                <svg class="w-3 h-3 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
                 追蹤特定成員出席
@@ -667,7 +912,7 @@
                   type="text"
                   placeholder="輸入中英文姓名 (如：Jerry)"
                   x-model="historyStudentSearch"
-                  class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 transition font-sans"
+                  class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
                 />
                 <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -681,20 +926,20 @@
         <!-- 歷史紀錄列表 -->
         <template x-if="!history || history.length === 0">
           <div class="p-20 text-center space-y-4">
-            <div class="bg-slate-900 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-slate-500">
+            <div class="bg-slate-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto text-slate-500">
               <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
             <div>
-              <h4 class="text-slate-300 font-medium">尚未有儲存的聚會紀錄</h4>
+              <h4 class="text-slate-700 font-medium">尚未有儲存的聚會紀錄</h4>
               <p class="text-xs text-slate-500 mt-1">請在「報到登記」確認結果後，點選儲存，紀錄便會顯示於此。</p>
             </div>
           </div>
         </template>
 
         <template x-if="history && history.length > 0 && getFilteredHistory().length === 0">
-          <div class="p-12 text-center border border-dashed border-slate-800 rounded-2xl text-slate-400">
+          <div class="p-12 text-center border border-dashed border-slate-200 rounded-2xl text-slate-500">
             查無符合篩選條件的聚會。
           </div>
         </template>
@@ -703,43 +948,43 @@
           <div class="space-y-4">
             <template x-for="record in getFilteredHistory()" :key="record.id">
               <div 
-                class="bg-slate-900/30 border border-slate-800 hover:border-amber-500/50 rounded-2xl p-5 transition flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer"
+                class="bg-slate-50 border border-slate-200 hover:border-amber-500/50 rounded-2xl p-5 transition flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer"
                 @click="openHistoryDetails(record)"
               >
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="bg-amber-950 border border-amber-800 text-amber-300 text-[10px] px-2.5 py-0.5 rounded-full font-bold" x-text="record.className"></span>
+                    <span class="bg-amber-100 border border-amber-200 text-amber-700 text-[10px] px-2.5 py-0.5 rounded-full font-bold" x-text="record.className"></span>
                     <span class="text-xs text-slate-500" x-text="record.date"></span>
                   </div>
-                  <div class="flex gap-4 text-xs text-slate-400 mt-2">
-                    <span>應到: <b class="text-slate-200" x-text="record.total"></b>人</span>
-                    <span class="text-emerald-400">已到: <b x-text="record.counts.present"></b></span>
-                    <span class="text-rose-400">未到: <b x-text="record.counts.absent"></b></span>
+                  <div class="flex gap-4 text-xs text-slate-500 mt-2">
+                    <span>應到: <b class="text-slate-800" x-text="record.total"></b>人</span>
+                    <span class="text-emerald-600">已到: <b x-text="record.counts.present"></b></span>
+                    <span class="text-rose-600">未到: <b x-text="record.counts.absent"></b></span>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-4 justify-between md:justify-end border-t border-slate-800/60 md:border-0 pt-3 md:pt-0" @click.stop>
+                <div class="flex items-center gap-4 justify-between md:justify-end border-t border-slate-200/60 md:border-0 pt-3 md:pt-0" @click.stop>
                   <div class="text-right">
                     <p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">出席率</p>
-                    <p class="text-xl font-black text-amber-400" x-text="`${record.rate}%`"></p>
+                    <p class="text-xl font-black text-amber-600" x-text="`${record.rate}%`"></p>
                   </div>
 
                   <div class="flex gap-2">
                     <button
                       @click="openHistoryDetails(record)"
-                      class="bg-amber-950/80 hover:bg-amber-900 border border-amber-500/30 text-amber-300 text-xs font-bold py-2 px-3 rounded-xl transition flex items-center gap-1.5"
+                      class="bg-amber-100 hover:bg-amber-200 border border-amber-500/30 text-amber-700 text-xs font-bold py-2 px-3 rounded-xl transition flex items-center gap-1.5"
                     >
                       檢視
                     </button>
                     <button
                       @click="exportToCSV(record)"
-                      class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center gap-1.5"
+                      class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center gap-1.5"
                     >
                       匯出
                     </button>
                     <button
                       @click="confirmDeleteHistory(record.id)"
-                      class="bg-slate-900 hover:bg-rose-950/50 text-slate-500 hover:text-rose-400 p-2.5 rounded-xl transition"
+                      class="bg-slate-50 hover:bg-rose-100 text-slate-500 hover:text-rose-600 p-2.5 rounded-xl transition"
                     >
                       <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -759,27 +1004,27 @@
     <!-- --- 詳情互動檢視彈窗 --- -->
     <div 
       x-show="selectedHistoryRecord" 
-      class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       x-transition
     >
       <div 
-        class="bg-slate-950 border border-slate-800 w-full max-w-2xl rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden animate-scale-up"
+        class="bg-white border border-slate-200 w-full max-w-2xl rounded-3xl shadow-2xl flex flex-col max-h-[85vh] overflow-hidden animate-scale-up"
         @click.away="selectedHistoryRecord = null"
       >
         <!-- 彈窗頭部 -->
-        <div class="p-6 border-b border-slate-800/80 flex justify-between items-start gap-4">
+        <div class="p-6 border-b border-slate-200/80 flex justify-between items-start gap-4">
           <template x-if="selectedHistoryRecord">
             <div>
-              <span class="text-[10px] uppercase tracking-wider bg-amber-950 text-amber-300 border border-amber-800 rounded px-2.5 py-0.5 font-bold">
+              <span class="text-[10px] uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-200 rounded px-2.5 py-0.5 font-bold">
                 聚會報到名單詳細存檔
               </span>
-              <h3 class="text-lg font-bold text-white mt-1" x-text="selectedHistoryRecord.className"></h3>
+              <h3 class="text-lg font-bold text-slate-900 mt-1" x-text="selectedHistoryRecord.className"></h3>
               <p class="text-xs text-slate-500 mt-0.5" x-text="`紀錄時間：${selectedHistoryRecord.date}`"></p>
             </div>
           </template>
           <button
             @click="selectedHistoryRecord = null"
-            class="bg-slate-900 hover:bg-slate-800 p-1.5 rounded-xl text-slate-400 hover:text-white transition"
+            class="bg-slate-50 hover:bg-slate-100 p-1.5 rounded-xl text-slate-500 hover:text-slate-900 transition"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -789,33 +1034,33 @@
 
         <!-- 彈窗快速統計 -->
         <template x-if="selectedHistoryRecord">
-          <div class="p-6 border-b border-slate-800/50 bg-slate-900/20 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-900/60 p-3 rounded-2xl border border-slate-800/60 text-center">
+          <div class="p-6 border-b border-slate-200/50 bg-slate-50 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/60 text-center">
               <span class="text-[10px] text-slate-500 block">賓客人數</span>
-              <span class="text-base font-bold text-slate-100" x-text="`${selectedHistoryRecord.total} 人`"></span>
+              <span class="text-base font-bold text-slate-900" x-text="`${selectedHistoryRecord.total} 人`"></span>
             </div>
-            <div class="bg-emerald-950/30 p-3 rounded-2xl border border-emerald-900/40 text-center">
-              <span class="text-[10px] text-emerald-500 block">已到</span>
-              <span class="text-base font-bold text-emerald-400" x-text="`${selectedHistoryRecord.counts.present}人`"></span>
+            <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-center">
+              <span class="text-[10px] text-emerald-600 block">已到</span>
+              <span class="text-base font-bold text-emerald-600" x-text="`${selectedHistoryRecord.counts.present}人`"></span>
             </div>
-            <div class="bg-rose-950/30 p-3 rounded-2xl border border-rose-900/40 text-center">
-              <span class="text-[10px] text-rose-500 block">未到</span>
-              <span class="text-base font-bold text-rose-400" x-text="`${selectedHistoryRecord.counts.absent}人`"></span>
+            <div class="bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center">
+              <span class="text-[10px] text-rose-600 block">未到</span>
+              <span class="text-base font-bold text-rose-600" x-text="`${selectedHistoryRecord.counts.absent}人`"></span>
             </div>
-            <div class="bg-sky-950/30 p-3 rounded-2xl border border-sky-900/40 text-center">
-              <span class="text-[10px] text-sky-500 block">到齊率</span>
-              <span class="text-base font-bold text-sky-400" x-text="`${selectedHistoryRecord.rate}%`"></span>
+            <div class="bg-sky-50 p-3 rounded-2xl border border-sky-200/40 text-center">
+              <span class="text-[10px] text-sky-600 block">到齊率</span>
+              <span class="text-base font-bold text-sky-600" x-text="`${selectedHistoryRecord.rate}%`"></span>
             </div>
           </div>
         </template>
 
-        <div class="p-4 border-b border-slate-800 bg-slate-950 flex flex-col sm:flex-row gap-3">
+        <div class="p-4 border-b border-slate-200 bg-white flex flex-col sm:flex-row gap-3">
           <div class="relative flex-grow">
             <input
               type="text"
               placeholder="快速篩選此聚會的名單 (支援中、英文姓名)..."
               x-model="detailSearchTerm"
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-amber-500 font-sans"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-sans"
             />
             <svg class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -829,7 +1074,7 @@
                 class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition whitespace-nowrap"
                 :class="detailStatusFilter === status
                   ? 'bg-amber-600 text-slate-950 border-amber-500 font-bold shadow-md'
-                  : 'bg-slate-900 text-slate-400 border-transparent hover:bg-slate-800'"
+                  : 'bg-slate-50 text-slate-500 border-transparent hover:bg-slate-100'"
                 x-text="status === 'all' ? '全部' : getStatusLabel(status)"
               ></button>
             </template>
@@ -841,10 +1086,10 @@
           <template x-if="selectedHistoryRecord">
             <div class="space-y-2">
               <template x-for="item in getFilteredDetailStudents()">
-                <div class="bg-slate-900/50 border border-slate-850 px-4 py-2.5 rounded-xl flex items-center justify-between">
+                <div class="bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-xl flex items-center justify-between">
                   <div class="flex items-center gap-3 overflow-hidden">
-                    <span class="text-xs font-mono bg-slate-850 text-slate-400 px-1.5 py-0.5 rounded shrink-0" x-text="item.number"></span>
-                    <span class="text-sm font-semibold text-white truncate" x-text="item.name"></span>
+                    <span class="text-xs font-mono bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded shrink-0" x-text="item.number"></span>
+                    <span class="text-sm font-semibold text-slate-900 truncate" x-text="item.name"></span>
                   </div>
                   <span class="text-xs px-2.5 py-1 rounded-full font-bold shrink-0" :class="getStatusBadgeClass(item.status)" x-text="getStatusLabel(item.status)"></span>
                 </div>
@@ -859,7 +1104,7 @@
           </template>
         </div>
 
-        <div class="p-4 border-t border-slate-800 bg-slate-900/40 flex justify-between gap-3">
+        <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-between gap-3">
           <button
             @click="exportToCSV(selectedHistoryRecord)"
             class="bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5"
@@ -868,7 +1113,7 @@
           </button>
           <button
             @click="selectedHistoryRecord = null"
-            class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
+            class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition"
           >
             關閉視窗
           </button>
@@ -878,11 +1123,11 @@
     </div>
 
     <!-- 頁尾 -->
-    <footer class="border-t border-slate-800 bg-slate-950 py-6 mt-12">
+    <footer class="border-t border-slate-200 bg-white py-6 mt-12">
       <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 space-y-2">
         <p>© 2026 聚餐智慧點名助理 — 讓每一場聚會報到更輕鬆流暢</p>
-        <p class="text-slate-600">
-          💡 本地儲存已開啟。聚餐名冊與歷史資料將妥善地儲存於此電腦的瀏覽器中。
+        <p class="text-slate-400">
+          💡 本地儲存已開啟。員工資料、聚餐名冊與歷史紀錄將妥善地儲存於此電腦的瀏覽器中。
         </p>
       </div>
     </footer>
@@ -919,10 +1164,23 @@
       }
     ];
 
+    // 預設員工資料庫（建立新活動時可一鍵帶入）
+    const DEFAULT_EMPLOYEES = [
+      { id: 'emp-1', name: '陳冠宇 (Jerry)', department: '業務部' },
+      { id: 'emp-2', name: 'Emily Watson', department: '行銷部' },
+      { id: 'emp-3', name: '張家豪 (Leo)', department: '工程部' },
+      { id: 'emp-4', name: 'Sarah Chen', department: '財務部' },
+      { id: 'emp-5', name: '黃詩涵 (Amanda)', department: '人資部' },
+      { id: 'emp-6', name: 'David Ko', department: '工程部' },
+      { id: 'emp-7', name: '劉子軒 (Sam)', department: '專案部' },
+      { id: 'emp-8', name: 'Grace Wu', department: '行政部' }
+    ];
+
     function dinnerApp() {
       return {
         classes: [],
         history: [],
+        employees: [],
         activeTab: 'rollcall',
         selectedClassId: '',
         attendance: {},
@@ -931,6 +1189,13 @@
         newStudentName: '',
         newStudentNumber: '',
         bulkInput: '',
+
+        // 員工資料維護
+        newEmployeeName: '',
+        newEmployeeDept: '',
+        employeeSearch: '',
+        bulkEmployeeInput: '',
+        newClassEmployeeIds: [],
 
         historySearchTerm: '',
         historyStudentSearch: '',
@@ -990,6 +1255,26 @@
             this.history = [];
           }
 
+          // 載入員工資料庫
+          let savedEmployees = null;
+          try {
+            savedEmployees = localStorage.getItem('rollcall_employees');
+          } catch (e) {
+            console.error(e);
+          }
+
+          try {
+            this.employees = savedEmployees ? JSON.parse(savedEmployees) : DEFAULT_EMPLOYEES;
+            if (!Array.isArray(this.employees)) {
+              this.employees = [];
+            }
+          } catch (e) {
+            this.employees = DEFAULT_EMPLOYEES;
+          }
+
+          // 建立新活動時，預設勾選全部員工（自動帶入名單）
+          this.selectAllEmployeesForNewClass();
+
           // 載入 GitHub 設定，若已連線則從雲端拉取最新資料
           this.loadGitHubConfig();
           if (this.githubConnected) {
@@ -1026,6 +1311,14 @@
             }
             this._debouncedGitHubSave();
           });
+          this.$watch('employees', value => {
+            try {
+              localStorage.setItem('rollcall_employees', JSON.stringify(value));
+            } catch (e) {
+              console.error(e);
+            }
+            this._debouncedGitHubSave();
+          });
           this.$watch('selectedClassId', value => {
             this.resetAttendance();
           });
@@ -1034,6 +1327,16 @@
         get currentClass() {
           if (!Array.isArray(this.classes)) return null;
           return this.classes.find(c => c.id === this.selectedClassId) || null;
+        },
+
+        get filteredEmployees() {
+          if (!Array.isArray(this.employees)) return [];
+          const keyword = (this.employeeSearch || '').trim().toLowerCase();
+          if (!keyword) return this.employees;
+          return this.employees.filter(emp =>
+            (emp.name || '').toLowerCase().includes(keyword) ||
+            (emp.department || '').toLowerCase().includes(keyword)
+          );
         },
 
         // --- 重算編號核心演算法 ( Resequencing ) ---
@@ -1089,16 +1392,34 @@
 
         // --- 活動名冊新增與維護 ---
         handleCreateClass() {
-          if (!this.newClassName.trim()) return;
+          if (!this.newClassName.trim()) {
+            this.showToast('請先輸入活動名稱！', 'error');
+            return;
+          }
+
+          // 自動帶入勾選的員工名單
+          const picked = Array.isArray(this.employees)
+            ? this.employees.filter(e => this.newClassEmployeeIds.includes(e.id))
+            : [];
+
           const newClass = {
             id: `event-${Date.now()}`,
             name: this.newClassName.trim(),
-            students: []
+            students: picked.map((emp, index) => ({
+              id: `student-${Date.now()}-${index}`,
+              name: emp.name,
+              number: (index + 1).toString().padStart(2, '0')
+            }))
           };
+
           this.classes.push(newClass);
           this.selectedClassId = newClass.id;
           this.newClassName = '';
-          this.showToast('建立聚餐活動成功！');
+          // 重新勾選全部員工，方便下次建立活動
+          this.selectAllEmployeesForNewClass();
+          this.showToast(picked.length > 0
+            ? `建立成功！已自動帶入 ${picked.length} 位員工。`
+            : '建立聚餐活動成功！');
         },
 
         confirmDeleteClass(classId) {
@@ -1314,6 +1635,183 @@
           }
         },
 
+        // --- 員工資料庫維護 ---
+        getEmployeeInitial(name) {
+          const n = String(name || '').trim();
+          return n ? n.charAt(0).toUpperCase() : '?';
+        },
+
+        handleAddEmployee() {
+          const name = (this.newEmployeeName || '').trim();
+          if (!name) {
+            this.showToast('請輸入員工姓名！', 'error');
+            return;
+          }
+          if (this.employees.some(e => (e.name || '').toLowerCase() === name.toLowerCase())) {
+            this.showToast('這位員工已經在資料庫中了', 'info');
+            return;
+          }
+          const emp = {
+            id: `emp-${Date.now()}`,
+            name,
+            department: (this.newEmployeeDept || '').trim()
+          };
+          this.employees.push(emp);
+          // 新員工自動勾選，下次建立活動時直接帶入
+          if (!this.newClassEmployeeIds.includes(emp.id)) {
+            this.newClassEmployeeIds.push(emp.id);
+          }
+          this.newEmployeeName = '';
+          this.newEmployeeDept = '';
+          this.showToast(`已新增員工：${name}`);
+        },
+
+        confirmDeleteEmployee(empId) {
+          const emp = this.employees.find(e => e.id === empId);
+          this.confirmModal = {
+            show: true,
+            title: '確定移除員工資料？',
+            message: `將從員工資料庫移除「${emp ? emp.name : ''}」。已建立的活動名單不會受到影響。`,
+            onConfirm: () => {
+              this.employees = this.employees.filter(e => e.id !== empId);
+              this.newClassEmployeeIds = this.newClassEmployeeIds.filter(id => id !== empId);
+              this.showToast('員工資料已移除');
+            }
+          };
+        },
+
+        confirmClearEmployees() {
+          this.confirmModal = {
+            show: true,
+            title: '⚠️ 確定清空員工資料庫？',
+            message: '這會移除員工資料庫中的全部員工，已建立的活動名單不受影響，但此操作無法還原。',
+            onConfirm: () => {
+              this.employees = [];
+              this.newClassEmployeeIds = [];
+              this.showToast('員工資料庫已清空', 'info');
+            }
+          };
+        },
+
+        handleBulkEmployeeImport() {
+          const raw = (this.bulkEmployeeInput || '').split('\n');
+          let added = 0;
+          let skipped = 0;
+
+          raw.forEach(line => {
+            let text = line.trim();
+            if (!text) return;
+
+            // 移除行首編號（如 "1. 王大同"）
+            text = text.replace(/^\d+[\.\:\,、\s\-]+/g, '');
+
+            // 移除常見接龍字（+1、已繳費…）
+            text = text.replace(/[\+\s]?\+1/g, '')
+                       .replace(/[\(（]已.*[\)）]/g, '')
+                       .replace(/已繳[費錢]?/g, '')
+                       .trim();
+
+            if (!text) return;
+
+            // 支援「姓名,部門」或「姓名，部門」
+            const parts = text.split(/[,，\t]+/).map(p => p.trim()).filter(Boolean);
+            const name = (parts[0] || '').trim();
+            const department = (parts[1] || '').trim();
+            if (!name) return;
+
+            if (this.employees.some(e => (e.name || '').toLowerCase() === name.toLowerCase())) {
+              skipped++;
+              return;
+            }
+
+            const emp = { id: `emp-${Date.now()}-${added}`, name, department };
+            this.employees.push(emp);
+            this.newClassEmployeeIds.push(emp.id);
+            added++;
+          });
+
+          if (added === 0) {
+            this.showToast(skipped > 0 ? '名單皆為重複員工，未新增資料' : '未偵測到有效員工資料！', 'error');
+            return;
+          }
+
+          this.bulkEmployeeInput = '';
+          this.showToast(`成功新增 ${added} 位員工${skipped > 0 ? `，略過 ${skipped} 位重複` : ''}！`);
+        },
+
+        toggleNewClassEmployee(empId) {
+          if (this.newClassEmployeeIds.includes(empId)) {
+            this.newClassEmployeeIds = this.newClassEmployeeIds.filter(id => id !== empId);
+          } else {
+            this.newClassEmployeeIds.push(empId);
+          }
+        },
+
+        selectAllEmployeesForNewClass() {
+          this.newClassEmployeeIds = Array.isArray(this.employees)
+            ? this.employees.map(e => e.id)
+            : [];
+        },
+
+        clearNewClassEmployees() {
+          this.newClassEmployeeIds = [];
+        },
+
+        // 將員工資料庫中尚未加入目前活動的員工一次帶入
+        importAllEmployeesToCurrentClass() {
+          const current = this.currentClass;
+          if (!current) {
+            this.showToast('請先選取一個活動！', 'error');
+            return;
+          }
+          if (!Array.isArray(this.employees) || this.employees.length === 0) {
+            this.showToast('員工資料庫是空的，請先到「員工資料」分頁新增', 'error');
+            return;
+          }
+          if (!Array.isArray(current.students)) {
+            current.students = [];
+          }
+
+          const existing = new Set(current.students.map(s => (s.name || '').toLowerCase()));
+          const toAdd = this.employees.filter(e => !existing.has((e.name || '').toLowerCase()));
+
+          if (toAdd.length === 0) {
+            this.showToast('所有員工都已在本次活動名單中了', 'info');
+            return;
+          }
+
+          toAdd.forEach((emp, index) => {
+            current.students.push({
+              id: `student-${Date.now()}-${index}`,
+              name: emp.name,
+              number: ''
+            });
+          });
+
+          this.resequenceStudents();
+          this.resetAttendance();
+          this.showToast(`已帶入 ${toAdd.length} 位員工到「${current.name}」`);
+        },
+
+        // 將活動名單中的成員存回員工資料庫
+        addStudentToEmployees(student) {
+          if (!student || !student.name) return;
+          const name = String(student.name).trim();
+          if (!name) return;
+
+          if (this.employees.some(e => (e.name || '').toLowerCase() === name.toLowerCase())) {
+            this.showToast('這位成員已經在員工資料庫中了', 'info');
+            return;
+          }
+
+          const emp = { id: `emp-${Date.now()}`, name, department: '' };
+          this.employees.push(emp);
+          if (!this.newClassEmployeeIds.includes(emp.id)) {
+            this.newClassEmployeeIds.push(emp.id);
+          }
+          this.showToast(`已將「${name}」加入員工資料庫`);
+        },
+
         // --- 點名結果儲存與跨頁查詢 ---
         handleSaveAttendance() {
           const current = this.currentClass;
@@ -1459,9 +1957,9 @@
 
         getStatusBadgeClass(status) {
           switch (status) {
-            case 'present': return 'bg-emerald-950/80 text-emerald-400 border border-emerald-800';
-            case 'absent': return 'bg-rose-950/80 text-rose-400 border border-rose-800';
-            default: return 'bg-rose-950/80 text-rose-400 border border-rose-800';
+            case 'present': return 'bg-emerald-100 text-emerald-600 border border-emerald-200';
+            case 'absent': return 'bg-rose-100 text-rose-600 border border-rose-200';
+            default: return 'bg-rose-100 text-rose-600 border border-rose-200';
           }
         },
 
@@ -1521,6 +2019,10 @@
             if (content.history && Array.isArray(content.history)) {
               this.history = content.history;
             }
+            if (content.employees && Array.isArray(content.employees)) {
+              this.employees = content.employees;
+              this.selectAllEmployeesForNewClass();
+            }
             if (this.classes.length > 0) {
               this.selectedClassId = this.classes[0].id;
               this.resetAttendance();
@@ -1550,7 +2052,7 @@
         async saveToGitHub(silent = false) {
           if (!this.githubConnected || !this._githubReady) return;
           try {
-            const payload = { classes: this.classes, history: this.history };
+            const payload = { classes: this.classes, history: this.history, employees: this.employees };
             const jsonStr = JSON.stringify(payload, null, 2);
             const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
 
