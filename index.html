@@ -100,10 +100,10 @@
     <!-- GitHub 雲端同步設定彈窗 -->
     <div
       x-show="showGitHubSettings"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
+      class="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto"
       x-transition
     >
-      <div class="bg-white border border-slate-200 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-scale-up p-6 space-y-5">
+      <div class="bg-white border border-slate-200 w-full max-w-md rounded-2xl shadow-2xl animate-scale-up p-5 sm:p-6 space-y-4 max-h-[85vh] supports-[height:100dvh]:max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
             <svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -118,18 +118,33 @@
           </button>
         </div>
 
+        <!-- 行動裝置／本機開啟提示 -->
+        <template x-if="isRestrictedOrigin">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex gap-2">
+            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <p class="text-[11px] text-amber-800 leading-relaxed">
+              目前是以「本機檔案」或 App 內建瀏覽器開啟。部分手機（例如 LINE／Facebook 內建瀏覽器）會阻擋連線到 GitHub API。
+              若無法連線，請改用 Chrome／Safari 直接開啟，或把這個頁面放到 https 網址（例如 GitHub Pages）後再使用。
+            </p>
+          </div>
+        </template>
+
         <div class="space-y-3">
           <div>
             <label class="block text-xs text-slate-500 mb-1.5 font-medium">Repository 擁有者</label>
             <input type="text" x-model="githubOwner" placeholder="例如: samchen640-ctrl"
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
-              :disabled="githubConnected" />
+              autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
+              :readonly="githubConnected" />
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1.5 font-medium">Repository 名稱</label>
             <input type="text" x-model="githubRepo" placeholder="例如: Gathering-System"
               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-sans"
-              :disabled="githubConnected" />
+              autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
+              :readonly="githubConnected" />
           </div>
           <div>
             <label class="block text-xs text-slate-500 mb-1.5 font-medium">
@@ -144,6 +159,7 @@
                 class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-20 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-amber-500 transition font-mono"
                 :readonly="githubConnected"
                 :class="githubConnected ? 'text-slate-500' : ''"
+                autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off"
               />
               <div class="absolute inset-y-0 right-1.5 flex items-center gap-0.5">
                 <button
@@ -185,21 +201,54 @@
           </div>
         </template>
 
-        <div class="flex justify-end gap-2.5 pt-1">
+        <!-- 連線測試結果 -->
+        <template x-if="githubTestResult">
+          <div
+            class="rounded-xl px-4 py-3 flex gap-2 border"
+            :class="githubTestResult.ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'"
+          >
+            <svg x-show="githubTestResult.ok" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <svg x-show="!githubTestResult.ok" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div class="min-w-0">
+              <p class="text-xs font-bold" :class="githubTestResult.ok ? 'text-emerald-700' : 'text-rose-700'" x-text="githubTestResult.title"></p>
+              <p class="text-[11px] mt-0.5 leading-relaxed break-words" :class="githubTestResult.ok ? 'text-emerald-600' : 'text-rose-600'" x-text="githubTestResult.detail"></p>
+            </div>
+          </div>
+        </template>
+
+        <div class="flex flex-col sm:flex-row sm:justify-end gap-2.5 pt-1">
+          <button
+            @click="testGitHubConnection()"
+            :disabled="_githubConnecting"
+            class="w-full sm:w-auto bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5" :class="_githubConnecting ? 'animate-spin' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18" />
+            </svg>
+            <span x-text="_githubConnecting ? '測試中…' : '測試連線'"></span>
+          </button>
+
           <template x-if="githubConnected">
             <button @click="disconnectGitHub()"
-              class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              class="w-full sm:w-auto bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/60 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
               中斷連線
             </button>
           </template>
+
           <template x-if="!githubConnected">
             <button @click="connectGitHub()"
-              class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
-              連線並同步
+              :disabled="_githubConnecting"
+              class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+              <span x-text="_githubConnecting ? '連線中…' : '連線並同步'"></span>
             </button>
           </template>
+
           <button @click="showGitHubSettings = false; showGithubToken = false"
-            class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+            class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-4 py-2.5 rounded-xl transition">
             關閉
           </button>
         </div>
@@ -228,7 +277,7 @@
 
           <!-- GitHub 雲端同步按鈕 -->
           <button
-            @click="showGitHubSettings = true"
+            @click="showGitHubSettings = true; githubTestResult = null"
             class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition border shrink-0"
             :class="githubConnected ? 'bg-emerald-50 border-emerald-300 text-emerald-600 hover:bg-emerald-100' : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-700 hover:border-slate-300'"
             title="GitHub 雲端同步設定"
@@ -1285,6 +1334,8 @@
         githubConnected: false,
         showGitHubSettings: false,
         showGithubToken: false,
+        _githubConnecting: false,
+        githubTestResult: null,
         _githubSaveTimer: null,
         _githubReady: false,
 
@@ -1403,6 +1454,12 @@
             (emp.name || '').toLowerCase().includes(keyword) ||
             (emp.department || '').toLowerCase().includes(keyword)
           );
+        },
+
+        // 是否為本機檔案或 App 內建瀏覽器等可能限制雲端連線的環境
+        get isRestrictedOrigin() {
+          if (typeof location === 'undefined') return false;
+          return !['http:', 'https:'].includes(location.protocol);
         },
 
         // --- 重算編號核心演算法 ( Resequencing ) ---
@@ -2031,9 +2088,10 @@
 
         showToast(message, type = 'success') {
           this.toast = { message, type };
+          const duration = type === 'error' ? 6000 : 3000;
           setTimeout(() => {
             this.toast = null;
-          }, 3000);
+          }, duration);
         },
 
         getStatusLabel(status) {
@@ -2093,12 +2151,12 @@
           try {
             const cfg = JSON.parse(localStorage.getItem('github_config'));
             if (cfg) {
-              this.githubToken = cfg.token || '';
-              this.githubOwner = cfg.owner || 'samchen640-ctrl';
-              this.githubRepo = cfg.repo || 'Gathering-System';
+              this.githubToken = (cfg.token || '').trim();
+              this.githubOwner = (cfg.owner || 'samchen640-ctrl').trim();
+              this.githubRepo = (cfg.repo || 'Gathering-System').trim();
               this.githubPath = cfg.path || 'data.json';
               this.githubSha = cfg.sha || null;
-              this.githubConnected = !!cfg.token;
+              this.githubConnected = !!this.githubToken;
             }
           } catch (e) {
             console.error('GitHub 設定載入失敗:', e);
@@ -2108,9 +2166,9 @@
         saveGitHubConfig() {
           try {
             localStorage.setItem('github_config', JSON.stringify({
-              token: this.githubToken,
-              owner: this.githubOwner,
-              repo: this.githubRepo,
+              token: (this.githubToken || '').trim(),
+              owner: (this.githubOwner || '').trim(),
+              repo: (this.githubRepo || '').trim(),
               path: this.githubPath,
               sha: this.githubSha
             }));
@@ -2119,20 +2177,138 @@
           }
         },
 
-        async loadFromGitHub() {
-          if (!this.githubConnected) return;
+        // 統一 GitHub API 請求：加入逾時控制與標準標頭
+        async githubFetch(path, options = {}) {
+          const { timeout = 15000, headers = {}, ...rest } = options;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeout);
+          const url = path.startsWith('http') ? path : `https://api.github.com${path}`;
+
           try {
-            const url = `https://api.github.com/repos/${this.githubOwner}/${this.githubRepo}/contents/${this.githubPath}`;
-            const res = await fetch(url, {
-              headers: { 'Authorization': `token ${this.githubToken}` }
+            return await fetch(url, {
+              ...rest,
+              cache: 'no-store',
+              signal: controller.signal,
+              headers: {
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+                ...headers
+              }
+            });
+          } finally {
+            clearTimeout(timer);
+          }
+        },
+
+        describeGitHubError(err) {
+          if (!navigator.onLine) {
+            return '目前裝置沒有網路連線，請確認 Wi-Fi 或行動網路後重試。';
+          }
+          if (err && err.name === 'AbortError') {
+            return '連線逾時，請確認網路狀態後再試一次。';
+          }
+          const msg = (err && err.message) || String(err || '');
+          if (/Failed to fetch|NetworkError|Load failed|Network request failed|fetch failed/i.test(msg)) {
+            return '無法連到 GitHub API（網路或瀏覽器限制）。若是手機開啟本機檔案，請改用 Chrome／Safari，或將頁面放到 https 網址（如 GitHub Pages）後再試。';
+          }
+          return msg || '未知錯誤，請稍後重試。';
+        },
+
+        // 測試 GitHub 連線與 Token 權限
+        async testGitHubConnection(showToastAfter = true) {
+          const token = (this.githubToken || '').trim();
+          const owner = (this.githubOwner || '').trim();
+          const repo = (this.githubRepo || '').trim();
+          this._githubConnecting = true;
+
+          const result = { ok: false, title: '連線失敗', detail: '' };
+
+          try {
+            if (!navigator.onLine) {
+              result.title = '沒有網路連線';
+              result.detail = '請確認手機的 Wi-Fi 或行動網路已開啟。';
+            } else if (!token) {
+              result.title = '尚未輸入 Token';
+              result.detail = '請貼上 GitHub Personal Access Token 後再測試。';
+            } else if (!owner || !repo) {
+              result.title = 'Repository 資料不完整';
+              result.detail = '請填寫 Repository 擁有者與名稱。';
+            } else {
+              // 1) 不需驗證的基本連線測試
+              const ping = await this.githubFetch('/rate_limit', { timeout: 10000 });
+              if (!ping.ok) {
+                throw new Error(`GitHub API 回應異常（HTTP ${ping.status}）`);
+              }
+
+              // 2) 驗證 Token 與 Repository 權限
+              const res = await this.githubFetch(`/repos/${owner}/${repo}`, {
+                headers: { 'Authorization': `token ${token}` }
+              });
+
+              if (res.ok) {
+                result.ok = true;
+                result.title = '連線成功';
+                result.detail = `已成功驗證 ${owner}/${repo}，可以開始同步資料。`;
+              } else {
+                let apiMessage = '';
+                try {
+                  apiMessage = (await res.json()).message || '';
+                } catch (e) { /* ignore */ }
+
+                if (res.status === 401) {
+                  result.title = 'Token 無效或已過期';
+                  result.detail = '請重新產生 Token，並確認貼上時沒有多餘空白。';
+                } else if (res.status === 403) {
+                  result.title = '權限不足或已達流量限制';
+                  result.detail = apiMessage || '請確認 Token 具備 repo（Contents 讀寫）權限。';
+                } else if (res.status === 404) {
+                  result.title = '找不到 Repository';
+                  result.detail = '請確認擁有者與名稱是否正確，且 Token 有該 Repository 的存取權限。' + (apiMessage ? `（${apiMessage}）` : '');
+                } else {
+                  result.title = `GitHub 回應錯誤（HTTP ${res.status}）`;
+                  result.detail = apiMessage || '請稍後再試。';
+                }
+              }
+            }
+          } catch (e) {
+            console.error('GitHub 連線測試失敗:', e);
+            result.title = '無法連線到 GitHub';
+            result.detail = this.describeGitHubError(e);
+          }
+
+          this._githubConnecting = false;
+          this.githubTestResult = result;
+
+          if (showToastAfter) {
+            this.showToast(result.ok ? result.detail : `${result.title}：${result.detail}`, result.ok ? 'success' : 'error');
+          }
+          return result.ok;
+        },
+
+        async loadFromGitHub(showSuccessToast = true) {
+          if (!this.githubConnected) return false;
+          try {
+            const owner = (this.githubOwner || '').trim();
+            const repo = (this.githubRepo || '').trim();
+            const token = (this.githubToken || '').trim();
+
+            const res = await this.githubFetch(`/repos/${owner}/${repo}/contents/${this.githubPath}`, {
+              headers: { 'Authorization': `token ${token}` }
             });
             if (res.status === 404) {
               console.log('data.json 尚不存在於 GitHub，將使用本地資料首次建立');
-              return;
+              return true;
             }
             if (!res.ok) {
-              const err = await res.json();
-              throw new Error(err.message || 'GitHub API 錯誤');
+              let apiMessage = '';
+              try {
+                apiMessage = (await res.json()).message || '';
+              } catch (e) { /* ignore */ }
+              throw new Error(
+                res.status === 401 ? 'Token 無效或已過期' :
+                res.status === 403 ? (apiMessage || '權限不足或已達流量限制') :
+                apiMessage || `GitHub API 錯誤（HTTP ${res.status}）`
+              );
             }
             const data = await res.json();
             this.githubSha = data.sha;
@@ -2152,18 +2328,24 @@
               this.selectedClassId = this.classes[0].id;
               this.resetAttendance();
             }
-            this.showToast('已從 GitHub 載入最新資料');
+            if (showSuccessToast) {
+              this.showToast('已從 GitHub 載入最新資料');
+            }
+            return true;
           } catch (e) {
             console.error('GitHub 載入失敗:', e);
-            this.showToast('GitHub 載入失敗，使用本地資料', 'error');
+            this.showToast('GitHub 載入失敗：' + this.describeGitHubError(e), 'error');
+            return false;
           }
         },
 
         async getGitHubSha() {
           try {
-            const url = `https://api.github.com/repos/${this.githubOwner}/${this.githubRepo}/contents/${this.githubPath}`;
-            const res = await fetch(url, {
-              headers: { 'Authorization': `token ${this.githubToken}` }
+            const owner = (this.githubOwner || '').trim();
+            const repo = (this.githubRepo || '').trim();
+            const token = (this.githubToken || '').trim();
+            const res = await this.githubFetch(`/repos/${owner}/${repo}/contents/${this.githubPath}`, {
+              headers: { 'Authorization': `token ${token}` }
             });
             if (res.status === 404) return null;
             if (!res.ok) return null;
@@ -2177,6 +2359,10 @@
         async saveToGitHub(silent = false) {
           if (!this.githubConnected || !this._githubReady) return;
           try {
+            const owner = (this.githubOwner || '').trim();
+            const repo = (this.githubRepo || '').trim();
+            const token = (this.githubToken || '').trim();
+
             const payload = { classes: this.classes, history: this.history, employees: this.employees };
             const jsonStr = JSON.stringify(payload, null, 2);
             const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -2185,25 +2371,27 @@
             const latestSha = await this.getGitHubSha();
             this.githubSha = latestSha;
 
-            const url = `https://api.github.com/repos/${this.githubOwner}/${this.githubRepo}/contents/${this.githubPath}`;
             const body = {
               message: '更新點名系統資料',
               content: base64
             };
             if (this.githubSha) body.sha = this.githubSha;
 
-            const res = await fetch(url, {
+            const res = await this.githubFetch(`/repos/${owner}/${repo}/contents/${this.githubPath}`, {
               method: 'PUT',
               headers: {
-                'Authorization': `token ${this.githubToken}`,
+                'Authorization': `token ${token}`,
                 'Content-Type': 'application/json'
               },
               body: JSON.stringify(body)
             });
 
             if (!res.ok) {
-              const err = await res.json();
-              throw new Error(err.message || 'GitHub 儲存錯誤');
+              let apiMessage = '';
+              try {
+                apiMessage = (await res.json()).message || '';
+              } catch (e) { /* ignore */ }
+              throw new Error(apiMessage || `GitHub 儲存錯誤（HTTP ${res.status}）`);
             }
 
             const result = await res.json();
@@ -2216,7 +2404,7 @@
           } catch (e) {
             console.error('GitHub 同步失敗:', e);
             if (!silent) {
-              this.showToast('GitHub 同步失敗: ' + e.message, 'error');
+              this.showToast('GitHub 同步失敗：' + this.describeGitHubError(e), 'error');
             }
           }
         },
@@ -2229,21 +2417,35 @@
         },
 
         async connectGitHub() {
-          if (!this.githubToken.trim()) {
+          this.githubToken = (this.githubToken || '').trim();
+          this.githubOwner = (this.githubOwner || '').trim();
+          this.githubRepo = (this.githubRepo || '').trim();
+
+          if (!this.githubToken) {
             this.showToast('請輸入 GitHub Personal Access Token', 'error');
             return;
           }
-          if (!this.githubOwner.trim() || !this.githubRepo.trim()) {
+          if (!this.githubOwner || !this.githubRepo) {
             this.showToast('請輸入 Repository 擁有者與名稱', 'error');
             return;
           }
+
+          // 先實際驗證網路、Token 與 Repository，成功後才標記為已連線
+          const ok = await this.testGitHubConnection(false);
+          if (!ok) {
+            const result = this.githubTestResult || {};
+            this.showToast(`${result.title || '連線失敗'}：${result.detail || '請稍後再試'}`, 'error');
+            return;
+          }
+
           this.githubConnected = true;
           this.saveGitHubConfig();
-          this.showGitHubSettings = false;
-          this.showGithubToken = false;
-          await this.loadFromGitHub();
+          await this.loadFromGitHub(false);
           this._githubReady = true;
           this._debouncedGitHubSave();
+          this.githubTestResult = null;
+          this.showGitHubSettings = false;
+          this.showGithubToken = false;
           this.showToast('GitHub 連線成功！');
         },
 
@@ -2252,6 +2454,7 @@
           this.githubToken = '';
           this.githubSha = null;
           this._githubReady = false;
+          this.githubTestResult = null;
           localStorage.removeItem('github_config');
           this.showGitHubSettings = false;
           this.showGithubToken = false;
