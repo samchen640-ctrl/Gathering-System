@@ -169,6 +169,212 @@
   ],
   "history": [
     {
+      "id": "history-1796639643318",
+      "className": "2026/12/07 RF聚餐(桃太郎)",
+      "classId": "event-1796613494969",
+      "date": "2026/12/7 18:34:03",
+      "total": 32,
+      "counts": {
+        "present": 27,
+        "absent": 5
+      },
+      "rate": 84,
+      "details": [
+        {
+          "studentId": "student-1796613494969-0",
+          "name": "陳文彬_Sam",
+          "number": "01",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-1",
+          "name": "黃紹綸_Lucas",
+          "number": "02",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-2",
+          "name": "林子揚_Justin",
+          "number": "03",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-3",
+          "name": "孫明正_Brian",
+          "number": "04",
+          "status": "absent"
+        },
+        {
+          "studentId": "student-1796613494969-4",
+          "name": "翁興樺_Eddie",
+          "number": "05",
+          "status": "absent"
+        },
+        {
+          "studentId": "student-1796613494969-5",
+          "name": "李沈亮_Serway",
+          "number": "06",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-6",
+          "name": "陳信豪_Eason",
+          "number": "07",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-7",
+          "name": "許嘉益_Owen",
+          "number": "08",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-8",
+          "name": "黃光明_Gino",
+          "number": "09",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-9",
+          "name": "宋旻軒_Stim",
+          "number": "10",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-10",
+          "name": "張哲睿_Nyle",
+          "number": "11",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-11",
+          "name": "羅偉榤_Jay",
+          "number": "12",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-12",
+          "name": "陳文鴻_Mason",
+          "number": "13",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-13",
+          "name": "張凱傑_KJ",
+          "number": "14",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-14",
+          "name": "葉春顯_Ken",
+          "number": "15",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-15",
+          "name": "鄭名峰_Simmon",
+          "number": "16",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-16",
+          "name": "李智峰_Chris",
+          "number": "17",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-17",
+          "name": "洪育樂_Gordon",
+          "number": "18",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-18",
+          "name": "黃泳彰_Ederson",
+          "number": "19",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-19",
+          "name": "盧奕先_Black",
+          "number": "20",
+          "status": "absent"
+        },
+        {
+          "studentId": "student-1796613494969-20",
+          "name": "胡有彥_Paul",
+          "number": "21",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-21",
+          "name": "范澤嘉_George",
+          "number": "22",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-22",
+          "name": "蔡牧倉_Edmund",
+          "number": "23",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-23",
+          "name": "黃思維_Viola",
+          "number": "24",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-24",
+          "name": "李佳佑_Lex",
+          "number": "25",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-25",
+          "name": "黃聖堯_Jimmy",
+          "number": "26",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-26",
+          "name": "胡哲瑜_Ian",
+          "number": "27",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-27",
+          "name": "傅華健_Jin",
+          "number": "28",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-28",
+          "name": "張盛翔_Sid",
+          "number": "29",
+          "status": "absent"
+        },
+        {
+          "studentId": "student-1796613494969-29",
+          "name": "吳岱洧_Jeff",
+          "number": "30",
+          "status": "absent"
+        },
+        {
+          "studentId": "student-1796613494969-30",
+          "name": "黃馨霈_Vicky",
+          "number": "31",
+          "status": "present"
+        },
+        {
+          "studentId": "student-1796613494969-31",
+          "name": "林諾_Joanna",
+          "number": "32",
+          "status": "present"
+        }
+      ]
+    },
+    {
       "id": "history-1796639599106",
       "className": "2026/12/07 RF聚餐(桃太郎)",
       "classId": "event-1796613494969",
